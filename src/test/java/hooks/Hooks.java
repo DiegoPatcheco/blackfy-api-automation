@@ -7,6 +7,8 @@ import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import utilities.Logs;
 import utilities.RequestManager;
+import utilities.RequestProvider;
+import utilities.ResponseManager;
 
 public class Hooks {
     private static final RequestManager requestManager = new RequestManager();
@@ -29,6 +31,11 @@ public class Hooks {
 
     @After
     public static void after(Scenario scenario) {
-        Logs.info("after: %s, status: %s", scenario.getName(), scenario.getStatus());
+        try {
+            Logs.info("after: %s, status: %s", scenario.getName(), scenario.getStatus());
+        } finally {
+            new RequestProvider().remove();
+            ResponseManager.clear();
+        }
     }
 }

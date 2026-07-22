@@ -20,7 +20,9 @@ public class AuthStepDefinition {
             case "valid" -> "login";
             case "invalid" -> "invalidCredentials";
             case "empty" -> "emptyCredentials";
-            default -> "";
+            default -> throw new IllegalArgumentException(
+                    "Unsupported credential type: %s".formatted(credentialsType)
+            );
         };
         requestBodyPath = String.format(path, jsonName);
     }

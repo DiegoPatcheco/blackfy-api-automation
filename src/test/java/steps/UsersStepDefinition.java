@@ -28,7 +28,7 @@ public class UsersStepDefinition {
 
     @And("The user verifies the User schema response body")
     public void verifyUserSchemaResponseBody() {
-        ResponseManager.doSchemaValidation("src/test/resources/schemas/User/GetSingleUser.json");
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/user/GetSingleUser.json");
     }
 
     @When("The user calls the Delete Single User request with {int} id")

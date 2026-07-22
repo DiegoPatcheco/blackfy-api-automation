@@ -28,7 +28,7 @@ public class PostsStepDefinition {
 
     @And("The user verifies the Post schema response body")
     public void verifyPostSchemaResponseBody() {
-        ResponseManager.doSchemaValidation("src/test/resources/schemas/Post/GetSinglePost.json");
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/post/GetSinglePost.json");
     }
 
     @When("The user calls the Delete Single Post request with {int} id")
