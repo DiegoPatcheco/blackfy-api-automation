@@ -1,1 +1,5 @@
-./mvnw clean test -Dgroups="regression"
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+./mvnw clean verify -Dgroups="regression"

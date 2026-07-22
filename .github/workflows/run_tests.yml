@@ -44,23 +44,21 @@ jobs:
           chmod +x runSuite.sh
           ./runSuite.sh
 
-      - name: Generate Cucumber Report
-        run: |
-          chmod +x openReport.sh
-          ./openReport.sh || true
-          echo "Cucumber Report generated at target/cucumber-html-reports/overview-features.html"
-
       - name: Upload Cucumber Report as Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cucumber-report
           path: target/cucumber-html-reports
+          if-no-files-found: warn
 
       - name: Publish Test Results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: target/surefire-reports
+          path: target/failsafe-reports
+          if-no-files-found: warn
 
       - name: Display Cucumber Report Info
         run: echo "Cucumber Report is available in the CI/CD artifacts."
