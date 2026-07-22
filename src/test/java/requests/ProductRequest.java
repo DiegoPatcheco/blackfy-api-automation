@@ -24,7 +24,7 @@ public class ProductRequest extends BaseRequest {
         Logs.info("(GET) Get single product Request");
 
         final var response = getRequest()
-                .basePath("product/{id}")
+                .basePath("products/{id}")
                 .pathParam("id", id)
                 .request(Method.GET);
 
@@ -35,7 +35,7 @@ public class ProductRequest extends BaseRequest {
         Logs.info("(Delete) Delete single product Request");
 
         final var response = getRequest()
-                .basePath("product/{id}")
+                .basePath("products/{id}")
                 .pathParam("id", id)
                 .request(Method.DELETE);
 
