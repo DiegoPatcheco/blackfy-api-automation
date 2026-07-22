@@ -1,63 +1,224 @@
-# Blackfy-RestAssured_SkillDemo
+# Blackfy — REST API BDD Automation Framework
 
-## Overview
-"Blackfy-RestAssured_SkillDemo" is a project developed to demonstrate strong skills in backend automation using Java, REST API testing, RestAssured, BDD, Cucumber, Gherkin, and CI/CD integration. The project emphasizes efficient testing practices and readable specifications for RESTful APIs.
+Blackfy is a personal REST API automation framework built with Java 17, REST Assured, Cucumber/Gherkin and JUnit 5. I created it to explore maintainable BDD design, authenticated API testing and trustworthy build-result propagation beyond status-code-only checks.
 
-## Features
-- Built using **RestAssured**, **Gherkin**, and **JUnit5** for API test automation and behavior-driven development.
-- Integrated with **Maven Wrapper** for simplified dependency and build management.
-- CI/CD integration with **GitHub Actions** for automated testing on every change.
-- Automatically generates detailed test reports using **Cucumber Reports**.
+The suite exercises the public [DummyJSON](https://dummyjson.com/) API and currently covers authentication plus Posts, Products and Users resources.
+
+## What this project demonstrates
+
+- BDD scenarios for positive, negative and unauthenticated API behavior
+- Authenticated CRUD, search, filter and sort operations
+- Request/response contract assertions and JSON Schema validation
+- Response isolation through `ThreadLocal` scenario state
+- Redaction of passwords, tokens, authorization headers and cookies from diagnostic logs
+- Maven Failsafe as the authoritative integration-test build gate
+- Cucumber HTML and Failsafe XML reports preserved after failures
+- Fast static validation and controlled API regression workflows in GitHub Actions
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Language | Java 17 |
+| API automation | REST Assured 5 |
+| BDD | Cucumber 7, Gherkin |
+| Test platform | JUnit 5, JUnit Platform Suite |
+| Build and reporting | Maven Wrapper, Maven Failsafe, Cucumber Reporting |
+| Data and contracts | Jackson, JavaFaker, JSON Schema |
+| Logging | Log4j 2 with sensitive-data redaction |
+| CI | GitHub Actions |
+
+## Test coverage
+
+The current regression suite contains 63 scenarios across 11 feature files:
+
+- Valid and invalid authentication
+- Authenticated and unauthenticated Posts operations
+- Authenticated and unauthenticated Products operations
+- Authenticated and unauthenticated Users operations
+- GET collections and individual resources
+- POST, PUT, PATCH and DELETE response contracts
+- Search, filter and numeric sort behavior
+- `400`, `401` and `404` error behavior
+- JSON Schema validation for individual resources
+
+DummyJSON simulates write operations rather than persisting them. Blackfy validates the returned mutation contracts, including echoed request data and deletion metadata, without claiming database persistence.
+
+## Architecture
+
+```text
+src/test/java
+├── hooks/          Cucumber lifecycle and scenario cleanup
+├── main/           JUnit Platform Cucumber runner
+├── models/         Request and response records
+├── requests/       Resource-specific REST operations
+├── steps/          Thin BDD step definitions and assertions
+└── utilities/      Configuration, request state, response state, logging and filtering
+
+src/test/resources
+├── features/       Auth, Posts, Products and Users specifications
+├── schemas/        JSON response contracts
+└── junit-platform.properties
+
+.github/workflows
+├── static-validation.yml
+└── api-regression.yml
+```
+
+Each scenario receives a fresh REST Assured request specification. Requests and responses are stored per thread and cleared in the Cucumber `@After` hook, preventing state leakage between scenarios.
 
 ## Prerequisites
-Make sure the following tools and libraries are installed before using the project:
-- [Amazon Corretto JDK 17.0.14](https://aws.amazon.com/corretto/)
-- [Maven](https://maven.apache.org/install.html) *(optional if using Maven Wrapper)*
-- [Git](https://git-scm.com/downloads)
-- RestAssured, Cucumber, Cucumber-reporting, and JUnit5 (managed via Maven dependencies)
+
+- JDK 17
+- Git
+- Valid DummyJSON authentication credentials
+
+A separate Maven installation is not required; the repository includes the Maven Wrapper.
+
+## Configuration
+
+Blackfy reads credentials from environment variables. Copy `.env.example` only as a reference—this project does not automatically load `.env` files.
+
+Required:
+
+```text
+DUMMYJSON_USERNAME
+DUMMYJSON_PASSWORD
+```
+
+Optional:
+
+```text
+API_BASE_URL
+```
+
+`API_BASE_URL` defaults to `https://dummyjson.com/auth`.
+
+PowerShell example:
+
+```powershell
+$env:DUMMYJSON_USERNAME = "your-username"
+$env:DUMMYJSON_PASSWORD = "your-password"
+```
+
+Bash example:
+
+```bash
+export DUMMYJSON_USERNAME="your-username"
+export DUMMYJSON_PASSWORD="your-password"
+```
+
+Never commit credentials or place real values in `.env.example`.
 
 ## Installation
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/DiegoPatcheco/Blackfy-RestAssured_SkillDemo.git
-   ```
-2. Navigate into the project directory:
-   ```sh
-   cd Blackfy-RestAssured_SkillDemo
-   ```
-3. Build the project using Maven Wrapper:
-   ```sh
-   ./mvnw clean install
-   ```
 
-## Running Tests
-To run the test suite:
-```sh
-./mvnw clean test
+```bash
+git clone https://github.com/DiegoPatcheco/Blackfy-RestAssured_SkillDemo.git
+cd Blackfy-RestAssured_SkillDemo
 ```
 
-You can also run a predefined suite using the following script:
-```sh
-./runSuite.sh
+On Linux or macOS, make the wrapper and helper scripts executable:
+
+```bash
+chmod +x mvnw runSuite.sh openReport.sh
 ```
 
-## Cucumber Report
-- The **Cucumber Report** is automatically generated after executing the tests.
-- To open the report locally:
-  ```sh
-  ./openReport.sh
-  ```
+## Running the tests
 
-## CI/CD Integration
-- This project is integrated with **GitHub Actions**, automatically running tests on every push or pull request.
-- The Cucumber report and test results are uploaded as CI artifacts and are available in the GitHub Actions tab.
+Full integration suite:
 
-## Contributing
-Contributions are always welcome! To contribute:
-1. Fork the repository.
-2. Create a new branch with your feature or fix.
-3. Commit and push your changes.
-4. Open a pull request.
+```bash
+./mvnw --batch-mode --no-transfer-progress clean verify
+```
+
+Windows:
+
+```powershell
+.\mvnw.cmd --batch-mode --no-transfer-progress clean verify
+```
+
+Regression tag:
+
+```bash
+./mvnw --batch-mode --no-transfer-progress clean verify \
+  -Dcucumber.filter.tags="@regression"
+```
+
+Compile production and test sources without calling the API:
+
+```bash
+./mvnw --batch-mode --no-transfer-progress clean test-compile
+```
+
+`runSuite.sh` is a convenience wrapper for the regression execution.
+
+## Build and reporting lifecycle
+
+Blackfy treats the API suite as integration tests:
+
+1. Failsafe executes Cucumber during `integration-test`.
+2. Cucumber Reporting generates HTML during `post-integration-test`.
+3. Failsafe evaluates the recorded result during `verify`.
+
+This order preserves diagnostic reports while still returning a non-zero Maven exit code for assertion failures, step errors and hook/setup errors.
+
+Generated output:
+
+```text
+target/failsafe-reports/
+target/cucumber/report.json
+target/cucumber-html-reports/overview-features.html
+target/logs/
+```
+
+Open the latest HTML report on macOS with:
+
+```bash
+./openReport.sh
+```
+
+On other operating systems, open `target/cucumber-html-reports/overview-features.html` directly.
+
+## GitHub Actions
+
+### Static Validation
+
+`.github/workflows/static-validation.yml` compiles production and test sources without credentials or API execution. It is configured for pull requests to `main`, pushes to `main` and manual execution.
+
+### API Regression
+
+`.github/workflows/api-regression.yml` executes the `@regression` suite using repository Secrets:
+
+```text
+DUMMYJSON_USERNAME
+DUMMYJSON_PASSWORD
+```
+
+It is manually triggered during normal use. It also runs when its own workflow file changes in a pull request so that CI maintenance can be validated before merge.
+
+Failsafe XML, Cucumber JSON/HTML and sanitized logs are uploaded with `if: always()` and retained for seven days.
+
+## Security notes
+
+- Credentials are read only from environment variables or GitHub Secrets.
+- Authentication bodies and sensitive headers are redacted before diagnostic logging.
+- Generated logs, reports, IDE metadata and local environment files are ignored by Git.
+- `.env.example` contains variable names only.
+
+## Current limitations
+
+- The suite depends on the availability and behavior of the public DummyJSON service.
+- Write endpoints are simulated by DummyJSON and do not persist data.
+- Response-time thresholds are intentionally excluded from the functional suite; performance testing requires a controlled environment and explicit service-level objectives.
+- GitHub-hosted regression execution requires the repository Secrets to be configured.
+
+## Roadmap
+
+- Add broader schema coverage for collection and error responses
+- Add focused smoke and scheduled regression strategies
+- Add reusable request specifications for additional resource domains
+- Continue improving CI evidence and portfolio documentation
 
 ## Author
-Developed by [Diego Patcheco](https://github.com/DiegoPatcheco).
+
+Developed by [Diego Pacheco](https://github.com/DiegoPatcheco).
