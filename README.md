@@ -150,7 +150,15 @@ Compile production and test sources without calling the API:
 ./mvnw --batch-mode --no-transfer-progress clean test-compile
 ```
 
-`runSuite.sh` is a convenience wrapper for the regression execution.
+Convenience wrappers use the same regression command and preserve Maven's exit code:
+
+```bash
+./runSuite.sh
+```
+
+```powershell
+.\runSuite.cmd
+```
 
 ## Build and reporting lifecycle
 
@@ -171,13 +179,19 @@ target/cucumber-html-reports/overview-features.html
 target/logs/
 ```
 
-Open the latest HTML report on macOS with:
+Open the latest HTML report on Linux or macOS with:
 
 ```bash
 ./openReport.sh
 ```
 
-On other operating systems, open `target/cucumber-html-reports/overview-features.html` directly.
+Windows PowerShell:
+
+```powershell
+.\openReport.ps1
+```
+
+Both helpers fail clearly when the report has not been generated. You can also open `target/cucumber-html-reports/overview-features.html` directly.
 
 ## GitHub Actions
 

@@ -2,4 +2,5 @@
 
 set -euo pipefail
 
-./mvnw clean verify -Dgroups="regression"
+./mvnw --batch-mode --no-transfer-progress clean verify \
+  -Dcucumber.filter.tags="@regression"
