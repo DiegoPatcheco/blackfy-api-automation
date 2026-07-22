@@ -25,6 +25,11 @@ public class PostsStepDefinition {
         postRequest.getAllPosts();
     }
 
+    @And("The user verifies the Posts collection schema response body")
+    public void verifyPostsCollectionSchemaResponseBody() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/post/GetAllPosts.json");
+    }
+
     @When("The user calls the Get Single Post request with {int} id")
     public void callGetSinglePostRequest(int id) {
         postRequest.getSinglePost(id);

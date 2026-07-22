@@ -25,6 +25,11 @@ public class UsersStepDefinition {
         userRequest.getAllUsers();
     }
 
+    @And("The user verifies the Users collection schema response body")
+    public void verifyUsersCollectionSchemaResponseBody() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/user/GetAllUsers.json");
+    }
+
     @When("The user calls the Get Single User request with {int} id")
     public void callGetSingleUserRequest(int id) {
         userRequest.getSingleUser(id);

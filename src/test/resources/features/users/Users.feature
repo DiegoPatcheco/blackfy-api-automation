@@ -8,6 +8,7 @@ Feature: Users tests
     When The user calls the Get All Users request
     Then The user verifies that the status code matches 200
     And The user verifies that the "users" collection is not empty
+    And The user verifies the Users collection schema response body
 
   @regression @smoke
   Scenario: Get single User

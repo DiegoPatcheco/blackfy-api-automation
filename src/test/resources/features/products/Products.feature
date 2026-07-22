@@ -8,6 +8,7 @@ Feature: Products tests
     When The user calls the Get All Products request
     Then The user verifies that the status code matches 200
     And The user verifies that the "products" collection is not empty
+    And The user verifies the Products collection schema response body
 
   @regression @smoke
   Scenario: Get single Product

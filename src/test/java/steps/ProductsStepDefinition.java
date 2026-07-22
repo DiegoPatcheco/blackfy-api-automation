@@ -25,6 +25,11 @@ public class ProductsStepDefinition {
         productRequest.getAllProducts();
     }
 
+    @And("The user verifies the Products collection schema response body")
+    public void verifyProductsCollectionSchemaResponseBody() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/product/GetAllProducts.json");
+    }
+
     @When("The user calls the Get Single Product request with {int} id")
     public void callGetSingleProductRequest(int id) {
         productRequest.getSingleProduct(id);

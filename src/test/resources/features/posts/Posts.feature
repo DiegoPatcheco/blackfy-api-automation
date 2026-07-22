@@ -8,6 +8,7 @@ Feature: Posts tests
     When The user calls the Get All Posts request
     Then The user verifies that the status code matches 200
     And The user verifies that the "posts" collection is not empty
+    And The user verifies the Posts collection schema response body
 
   @regression @smoke
   Scenario: Get single Post
