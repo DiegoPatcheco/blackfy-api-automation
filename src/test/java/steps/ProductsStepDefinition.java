@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Assertions;
 import requests.ProductRequest;
 import utilities.ResponseManager;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Map;
 
 public class ProductsStepDefinition {
@@ -118,6 +120,28 @@ public class ProductsStepDefinition {
                         ResponseManager.getPathAsString("description"),
                         "Unexpected partial Product description"
                 )
+        );
+    }
+
+    @And("The user verifies that Products are sorted by {string} in {string} order")
+    public void verifyProductsAreSorted(String field, String order) {
+        final var actualValues = ResponseManager.<Number>getList("products.%s".formatted(field))
+                .stream()
+                .map(Number::doubleValue)
+                .toList();
+        final var expectedValues = new ArrayList<>(actualValues);
+        expectedValues.sort("desc".equalsIgnoreCase(order) ? Comparator.reverseOrder() : Comparator.naturalOrder());
+
+        Assertions.assertEquals(expectedValues, actualValues, "Products are not sorted as requested");
+    }
+
+    @And("The user verifies that every Product result contains {string}")
+    public void verifyEveryProductResultContains(String expectedText) {
+        final var results = ResponseManager.<Map<String, Object>>getList("products");
+        Assertions.assertFalse(results.isEmpty(), "Expected Product search results");
+        Assertions.assertTrue(
+                results.stream().allMatch(result -> result.toString().toLowerCase().contains(expectedText.toLowerCase())),
+                () -> "Expected every Product result to contain '%s'".formatted(expectedText)
         );
     }
 }

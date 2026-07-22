@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Assertions;
 import requests.UserRequest;
 import utilities.ResponseManager;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Map;
 
 public class UsersStepDefinition {
@@ -125,6 +127,28 @@ public class UsersStepDefinition {
                         ResponseManager.getCurrentResponsePath("age", Integer.class),
                         "Unexpected partial User age"
                 )
+        );
+    }
+
+    @And("The user verifies that Users are sorted by {string} in {string} order")
+    public void verifyUsersAreSorted(String field, String order) {
+        final var actualValues = ResponseManager.<Number>getList("users.%s".formatted(field))
+                .stream()
+                .map(Number::doubleValue)
+                .toList();
+        final var expectedValues = new ArrayList<>(actualValues);
+        expectedValues.sort("desc".equalsIgnoreCase(order) ? Comparator.reverseOrder() : Comparator.naturalOrder());
+
+        Assertions.assertEquals(expectedValues, actualValues, "Users are not sorted as requested");
+    }
+
+    @And("The user verifies that every User has {string} equal to {string}")
+    public void verifyEveryUserFieldEquals(String field, String expectedValue) {
+        final var actualValues = ResponseManager.<String>getList("users.%s".formatted(field));
+        Assertions.assertFalse(actualValues.isEmpty(), "Expected User filter results");
+        Assertions.assertTrue(
+                actualValues.stream().allMatch(expectedValue::equals),
+                () -> "Expected every User '%s' value to equal '%s'".formatted(field, expectedValue)
         );
     }
 }

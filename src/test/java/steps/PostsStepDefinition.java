@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Assertions;
 import requests.PostRequest;
 import utilities.ResponseManager;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Map;
 
 public class PostsStepDefinition {
@@ -115,6 +117,28 @@ public class PostsStepDefinition {
                         ResponseManager.getPathAsString("body"),
                         "Unexpected partial Post body"
                 )
+        );
+    }
+
+    @And("The user verifies that Posts are sorted by {string} in {string} order")
+    public void verifyPostsAreSorted(String field, String order) {
+        final var actualValues = ResponseManager.<Number>getList("posts.%s".formatted(field))
+                .stream()
+                .map(Number::doubleValue)
+                .toList();
+        final var expectedValues = new ArrayList<>(actualValues);
+        expectedValues.sort("desc".equalsIgnoreCase(order) ? Comparator.reverseOrder() : Comparator.naturalOrder());
+
+        Assertions.assertEquals(expectedValues, actualValues, "Posts are not sorted as requested");
+    }
+
+    @And("The user verifies that every Post result contains {string}")
+    public void verifyEveryPostResultContains(String expectedText) {
+        final var results = ResponseManager.<Map<String, Object>>getList("posts");
+        Assertions.assertFalse(results.isEmpty(), "Expected Post search results");
+        Assertions.assertTrue(
+                results.stream().allMatch(result -> result.toString().toLowerCase().contains(expectedText.toLowerCase())),
+                () -> "Expected every Post result to contain '%s'".formatted(expectedText)
         );
     }
 }

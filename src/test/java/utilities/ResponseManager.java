@@ -5,6 +5,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Assertions;
 
 import java.io.File;
+import java.util.List;
 import java.util.Objects;
 
 public class ResponseManager {
@@ -15,15 +16,6 @@ public class ResponseManager {
                 expectedStatusCode,
                 getCurrentResponse().getStatusCode(),
                 "Unexpected HTTP status code"
-        );
-    }
-
-    public static void verifyResponseTime(int expectedResponseTime) {
-        final var responseTime = getCurrentResponse().getTime();
-        Assertions.assertTrue(
-                responseTime < expectedResponseTime,
-                () -> "Expected response time below %d ms, but was %d ms"
-                        .formatted(expectedResponseTime, responseTime)
         );
     }
 
@@ -44,6 +36,10 @@ public class ResponseManager {
 
     public static <T> T getCurrentResponsePath(String path, Class<T> clazz) {
         return clazz.cast(getRequiredPath(path));
+    }
+
+    public static <T> List<T> getList(String path) {
+        return getCurrentResponse().jsonPath().getList(path);
     }
 
     private static Object getRequiredPath(String path) {

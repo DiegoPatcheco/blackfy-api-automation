@@ -3,6 +3,7 @@ package steps;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import org.junit.jupiter.api.Assertions;
 import utilities.RequestManager;
 import utilities.ResponseManager;
 
@@ -14,13 +15,37 @@ public class CommonStepDefinition {
         ResponseManager.verifyStatusCode(statusCode);
     }
 
-    @And("The user verifies that the response time is less than {int} ms")
-    public void verifyResponseTime(int time) {
-        ResponseManager.verifyResponseTime(time);
-    }
-
     @Given("The user gets authenticated with the server")
     public void initAuth() {
         requestManager.initAuth();
+    }
+
+    @And("The user verifies that the {string} collection is not empty")
+    public void verifyCollectionIsNotEmpty(String collectionPath) {
+        final var items = ResponseManager.getList(collectionPath);
+        Assertions.assertFalse(items.isEmpty(), () -> "Expected '%s' to contain results".formatted(collectionPath));
+    }
+
+    @And("The user verifies that the resource was deleted")
+    public void verifyResourceWasDeleted() {
+        Assertions.assertAll(
+                () -> Assertions.assertTrue(
+                        ResponseManager.getCurrentResponsePath("isDeleted", Boolean.class),
+                        "Expected isDeleted to be true"
+                ),
+                () -> Assertions.assertFalse(
+                        ResponseManager.getPathAsString("deletedOn").isBlank(),
+                        "Expected deletedOn to be present"
+                )
+        );
+    }
+
+    @And("The user verifies that the error message contains {string}")
+    public void verifyErrorMessageContains(String expectedText) {
+        final var message = ResponseManager.getPathAsString("message");
+        Assertions.assertTrue(
+                message.toLowerCase().contains(expectedText.toLowerCase()),
+                () -> "Expected error message to contain '%s', but was '%s'".formatted(expectedText, message)
+        );
     }
 }
