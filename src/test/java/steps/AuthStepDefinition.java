@@ -48,17 +48,29 @@ public class AuthStepDefinition {
 
     @And("The user verifies that the id is positive")
     public void verifyIdIsPositive() {
-        Assertions.assertTrue(loginResponse.id() > 0);
+        Assertions.assertTrue(loginResponse.id() > 0, "Expected the authenticated user id to be positive");
     }
 
-    @And("The user verifies that both Access Token and Refresh Token length matches {int} characters")
-    public void verifyBothTokenLength(int length) {
-        final var accessToken = loginResponse.accessToken();
-        final var refreshToken = loginResponse.refreshToken();
+    @And("The user verifies that the authenticated username matches the request")
+    public void verifyAuthenticatedUsername() {
+        Assertions.assertEquals(username, loginResponse.username(), "Unexpected authenticated username");
+    }
 
+    @And("The user verifies that both access and refresh tokens are valid JWTs")
+    public void verifyTokensAreValidJwts() {
         Assertions.assertAll(
-                () -> Assertions.assertEquals(length, accessToken.length()),
-                () -> Assertions.assertEquals(length, refreshToken.length())
+                () -> assertJwt("access token", loginResponse.accessToken()),
+                () -> assertJwt("refresh token", loginResponse.refreshToken())
+        );
+    }
+
+    private void assertJwt(String tokenName, String token) {
+        Assertions.assertNotNull(token, () -> "Expected %s to be present".formatted(tokenName));
+        Assertions.assertFalse(token.isBlank(), () -> "Expected %s not to be blank".formatted(tokenName));
+        Assertions.assertEquals(
+                3,
+                token.split("\\.", -1).length,
+                () -> "Expected %s to contain three JWT segments".formatted(tokenName)
         );
     }
 }
