@@ -42,6 +42,7 @@ Feature: Users tests
     When The user calls the Create Single User
     Then The user verifies that the status code matches 201
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the User response matches the generated request body
 
   @regression @smoke
   Scenario: Update single User
@@ -49,6 +50,7 @@ Feature: Users tests
     When The user calls the Update Single User request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the User response matches the generated request body
 
   @regression @smoke
   Scenario: Partial Update single User
@@ -56,3 +58,4 @@ Feature: Users tests
     When The user calls the Partial Update Single User request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the partial User response matches the generated request body

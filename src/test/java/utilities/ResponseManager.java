@@ -38,11 +38,20 @@ public class ResponseManager {
     }
 
     public static String getPathAsString(String path) {
+        final var value = getRequiredPath(path);
+        return value.toString();
+    }
+
+    public static <T> T getCurrentResponsePath(String path, Class<T> clazz) {
+        return clazz.cast(getRequiredPath(path));
+    }
+
+    private static Object getRequiredPath(String path) {
         final var value = getCurrentResponse().path(path);
         if (value == null) {
             throw new IllegalStateException("Response path '%s' was not found".formatted(path));
         }
-        return value.toString();
+        return value;
     }
 
     public static void setResponse(Response response) {

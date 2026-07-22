@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import models.user.PartialUser;
 import models.user.User;
+import models.user.UserResponse;
+import org.junit.jupiter.api.Assertions;
 import requests.UserRequest;
 import utilities.ResponseManager;
 
@@ -85,5 +87,44 @@ public class UsersStepDefinition {
     @When("The user calls the Partial Update Single User request with {int} id")
     public void callPartialUpdateSingleUserRequest(int id) {
         userRequest.partialUpdateUser(id, partialUser);
+    }
+
+    @And("The user verifies the User response matches the generated request body")
+    public void verifyUserResponseMatchesRequestBody() {
+        final var userResponse = ResponseManager.getResponseBody(UserResponse.class);
+
+        Assertions.assertAll(
+                () -> Assertions.assertTrue(userResponse.id() > 0, "Expected a positive User id"),
+                () -> Assertions.assertEquals(user.firstName(), userResponse.firstName(), "Unexpected User firstName"),
+                () -> Assertions.assertEquals(user.lastName(), userResponse.lastName(), "Unexpected User lastName"),
+                () -> Assertions.assertEquals(user.age(), userResponse.age(), "Unexpected User age"),
+                () -> Assertions.assertEquals(user.gender(), userResponse.gender(), "Unexpected User gender"),
+                () -> Assertions.assertEquals(user.email(), userResponse.email(), "Unexpected User email"),
+                () -> Assertions.assertEquals(user.phone(), userResponse.phone(), "Unexpected User phone"),
+                () -> Assertions.assertEquals(user.role(), userResponse.role(), "Unexpected User role"),
+                () -> Assertions.assertEquals(user.address(), userResponse.address(), "Unexpected User address"),
+                () -> Assertions.assertEquals(user.company(), userResponse.company(), "Unexpected User company")
+        );
+    }
+
+    @And("The user verifies the partial User response matches the generated request body")
+    public void verifyPartialUserResponseMatchesRequestBody() {
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(
+                        partialUser.firstName(),
+                        ResponseManager.getPathAsString("firstName"),
+                        "Unexpected partial User firstName"
+                ),
+                () -> Assertions.assertEquals(
+                        partialUser.lastName(),
+                        ResponseManager.getPathAsString("lastName"),
+                        "Unexpected partial User lastName"
+                ),
+                () -> Assertions.assertEquals(
+                        partialUser.age(),
+                        ResponseManager.getCurrentResponsePath("age", Integer.class),
+                        "Unexpected partial User age"
+                )
+        );
     }
 }

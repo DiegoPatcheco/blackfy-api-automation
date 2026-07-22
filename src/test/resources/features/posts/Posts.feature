@@ -42,6 +42,7 @@ Feature: Posts tests
     When The user calls the Create Single Post
     Then The user verifies that the status code matches 201
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the Post response matches the generated request body
 
   @regression @smoke
   Scenario: Update single Post
@@ -49,6 +50,7 @@ Feature: Posts tests
     When The user calls the Update Single Post request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the Post response matches the generated request body
 
   @regression @smoke
   Scenario: Partial Update single Post
@@ -56,3 +58,4 @@ Feature: Posts tests
     When The user calls the Partial Update Single Post request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the partial Post response matches the generated request body

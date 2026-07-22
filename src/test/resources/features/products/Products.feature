@@ -44,6 +44,7 @@ Feature: Products tests
     When The user calls the Create Single Product
     Then The user verifies that the status code matches 201
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the Product response matches the generated request body
 
   @regression @smoke
   Scenario: Update single Product
@@ -51,6 +52,7 @@ Feature: Products tests
     When The user calls the Update Single Product request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the Product response matches the generated request body
 
   @regression @smoke
   Scenario: Partial Update single Product
@@ -58,3 +60,4 @@ Feature: Products tests
     When The user calls the Partial Update Single Product request with 2 id
     Then The user verifies that the status code matches 200
     And The user verifies that the response time is less than 1000 ms
+    And The user verifies the partial Product response matches the generated request body

@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import models.post.PartialPost;
 import models.post.Post;
+import models.post.PostResponse;
+import org.junit.jupiter.api.Assertions;
 import requests.PostRequest;
 import utilities.ResponseManager;
 
@@ -84,5 +86,35 @@ public class PostsStepDefinition {
     @When("The user calls the Partial Update Single Post request with {int} id")
     public void callPartialUpdateSinglePostRequest(int id) {
         postRequest.partialUpdatePost(id, partialPost);
+    }
+
+    @And("The user verifies the Post response matches the generated request body")
+    public void verifyPostResponseMatchesRequestBody() {
+        final var postResponse = ResponseManager.getResponseBody(PostResponse.class);
+
+        Assertions.assertAll(
+                () -> Assertions.assertTrue(postResponse.id() > 0, "Expected a positive Post id"),
+                () -> Assertions.assertEquals(post.title(), postResponse.title(), "Unexpected Post title"),
+                () -> Assertions.assertEquals(post.body(), postResponse.body(), "Unexpected Post body"),
+                () -> Assertions.assertEquals(post.tags(), postResponse.tags(), "Unexpected Post tags"),
+                () -> Assertions.assertEquals(post.reactions(), postResponse.reactions(), "Unexpected Post reactions"),
+                () -> Assertions.assertEquals(post.userId(), postResponse.userId(), "Unexpected Post userId")
+        );
+    }
+
+    @And("The user verifies the partial Post response matches the generated request body")
+    public void verifyPartialPostResponseMatchesRequestBody() {
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(
+                        partialPost.title(),
+                        ResponseManager.getPathAsString("title"),
+                        "Unexpected partial Post title"
+                ),
+                () -> Assertions.assertEquals(
+                        partialPost.body(),
+                        ResponseManager.getPathAsString("body"),
+                        "Unexpected partial Post body"
+                )
+        );
     }
 }

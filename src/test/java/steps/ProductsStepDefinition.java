@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import models.product.PartialProduct;
 import models.product.Product;
+import models.product.ProductResponse;
+import org.junit.jupiter.api.Assertions;
 import requests.ProductRequest;
 import utilities.ResponseManager;
 
@@ -84,5 +86,38 @@ public class ProductsStepDefinition {
     @When("The user calls the Partial Update Single Product request with {int} id")
     public void callPartialUpdateSingleProductRequest(int id) {
         productRequest.partialUpdateProduct(id, partialProduct);
+    }
+
+    @And("The user verifies the Product response matches the generated request body")
+    public void verifyProductResponseMatchesRequestBody() {
+        final var productResponse = ResponseManager.getResponseBody(ProductResponse.class);
+
+        Assertions.assertAll(
+                () -> Assertions.assertTrue(productResponse.id() > 0, "Expected a positive Product id"),
+                () -> Assertions.assertEquals(product.title(), productResponse.title(), "Unexpected Product title"),
+                () -> Assertions.assertEquals(
+                        product.description(), productResponse.description(), "Unexpected Product description"
+                ),
+                () -> Assertions.assertEquals(product.category(), productResponse.category(), "Unexpected Product category"),
+                () -> Assertions.assertEquals(product.price(), productResponse.price(), "Unexpected Product price"),
+                () -> Assertions.assertEquals(product.rating(), productResponse.rating(), "Unexpected Product rating"),
+                () -> Assertions.assertEquals(product.stock(), productResponse.stock(), "Unexpected Product stock")
+        );
+    }
+
+    @And("The user verifies the partial Product response matches the generated request body")
+    public void verifyPartialProductResponseMatchesRequestBody() {
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(
+                        partialProduct.title(),
+                        ResponseManager.getPathAsString("title"),
+                        "Unexpected partial Product title"
+                ),
+                () -> Assertions.assertEquals(
+                        partialProduct.description(),
+                        ResponseManager.getPathAsString("description"),
+                        "Unexpected partial Product description"
+                )
+        );
     }
 }
