@@ -14,6 +14,9 @@ jobs:
   test:
     name: Run RestAssured BDD Tests and Generate Cucumber Report
     runs-on: ubuntu-latest
+    env:
+      DUMMYJSON_USERNAME: ${{ secrets.DUMMYJSON_USERNAME }}
+      DUMMYJSON_PASSWORD: ${{ secrets.DUMMYJSON_PASSWORD }}
 
     steps:
       - name: Checkout Repository

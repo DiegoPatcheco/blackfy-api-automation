@@ -6,30 +6,39 @@ import io.cucumber.java.en.When;
 import models.login.LoginResponse;
 import org.junit.jupiter.api.Assertions;
 import requests.AuthRequest;
+import utilities.EnvironmentConfig;
 import utilities.ResponseManager;
 
 public class AuthStepDefinition {
     private final AuthRequest authRequest = new AuthRequest();
-    private String requestBodyPath;
+    private String username;
+    private String password;
     private LoginResponse loginResponse;
 
     @Given("The user gets the {string} credentials Login request body")
     public void getLoginRequestBody(String credentialsType) {
-        final var path = "src/test/resources/payloads/%s.json";
-        final var jsonName = switch (credentialsType) {
-            case "valid" -> "login";
-            case "invalid" -> "invalidCredentials";
-            case "empty" -> "emptyCredentials";
+        switch (credentialsType) {
+            case "valid" -> {
+                username = EnvironmentConfig.required("DUMMYJSON_USERNAME");
+                password = EnvironmentConfig.required("DUMMYJSON_PASSWORD");
+            }
+            case "invalid" -> {
+                username = "invalid-user";
+                password = "invalid-password";
+            }
+            case "empty" -> {
+                username = "";
+                password = "";
+            }
             default -> throw new IllegalArgumentException(
                     "Unsupported credential type: %s".formatted(credentialsType)
             );
-        };
-        requestBodyPath = String.format(path, jsonName);
+        }
     }
 
     @When("The user calls the Login request")
     public void callLoginRequest() {
-        authRequest.login(requestBodyPath);
+        authRequest.login(username, password);
     }
 
     @And("The user gets the Login response body")
