@@ -114,8 +114,8 @@ Never commit credentials or place real values in `.env.example`.
 ## Installation
 
 ```bash
-git clone https://github.com/DiegoPatcheco/Blackfy-RestAssured_SkillDemo.git
-cd Blackfy-RestAssured_SkillDemo
+git clone https://github.com/DiegoPatcheco/blackfy-api-automation.git
+cd blackfy-api-automation
 ```
 
 On Linux or macOS, make the wrapper and helper scripts executable:

@@ -9,7 +9,7 @@
     <version>1.0-SNAPSHOT</version>
     <name>Blackfy REST API BDD Automation Framework</name>
     <description>REST API automation framework built with Java, REST Assured, Cucumber and JUnit 5.</description>
-    <url>https://github.com/DiegoPatcheco/Blackfy-RestAssured_SkillDemo</url>
+    <url>https://github.com/DiegoPatcheco/blackfy-api-automation</url>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
