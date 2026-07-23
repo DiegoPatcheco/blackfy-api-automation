@@ -46,6 +46,11 @@ public class AuthStepDefinition {
         loginResponse = ResponseManager.getResponseBody(LoginResponse.class);
     }
 
+    @And("The user verifies the Login response schema")
+    public void verifyLoginResponseSchema() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/auth/LoginResponse.json");
+    }
+
     @And("The user verifies that the id is positive")
     public void verifyIdIsPositive() {
         Assertions.assertTrue(loginResponse.id() > 0, "Expected the authenticated user id to be positive");

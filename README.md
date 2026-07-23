@@ -40,7 +40,7 @@ The current regression suite contains 63 scenarios across 11 feature files:
 - POST, PUT, PATCH and DELETE response contracts
 - Search, filter and numeric sort behavior
 - `400`, `401` and `404` error behavior
-- JSON Schema validation for individual resources and collection envelopes
+- JSON Schema validation for authentication, errors, individual resources and collection envelopes
 
 DummyJSON simulates write operations rather than persisting them. Blackfy validates the returned mutation contracts, including echoed request data and deletion metadata, without claiming database persistence.
 
@@ -228,7 +228,7 @@ Failsafe XML, Cucumber JSON/HTML and sanitized logs are uploaded with `if: alway
 
 ## Roadmap
 
-- Add schema coverage for authentication and error responses
+- Add deeper schema coverage for mutation responses
 - Add focused smoke and scheduled regression strategies
 - Add reusable request specifications for additional resource domains
 - Continue improving CI evidence and portfolio documentation

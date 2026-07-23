@@ -48,4 +48,9 @@ public class CommonStepDefinition {
                 () -> "Expected error message to contain '%s', but was '%s'".formatted(expectedText, message)
         );
     }
+
+    @And("The user verifies the error response schema")
+    public void verifyErrorResponseSchema() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/error/ErrorResponse.json");
+    }
 }
