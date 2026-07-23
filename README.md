@@ -1,5 +1,8 @@
 # Blackfy — REST API BDD Automation Framework
 
+[![Static Validation](https://github.com/DiegoPatcheco/blackfy-api-automation/actions/workflows/static-validation.yml/badge.svg?branch=main)](https://github.com/DiegoPatcheco/blackfy-api-automation/actions/workflows/static-validation.yml)
+[![API Regression](https://github.com/DiegoPatcheco/blackfy-api-automation/actions/workflows/api-regression.yml/badge.svg)](https://github.com/DiegoPatcheco/blackfy-api-automation/actions/workflows/api-regression.yml)
+
 Blackfy is a personal REST API automation framework built with Java 17, REST Assured, Cucumber/Gherkin and JUnit 5. I created it to explore maintainable BDD design, authenticated API testing and trustworthy build-result propagation beyond status-code-only checks.
 
 The suite exercises the public [DummyJSON](https://dummyjson.com/) API and currently covers authentication plus Posts, Products and Users resources.
