@@ -20,6 +20,7 @@ Feature: Users tests
   Scenario: Delete single User
     When The user calls the Delete Single User request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the Delete response schema
     And The user verifies that the resource was deleted
 
   @regression @smoke
@@ -41,6 +42,7 @@ Feature: Users tests
     Given The user generates a User request body
     When The user calls the Create Single User
     Then The user verifies that the status code matches 201
+    And The user verifies the User mutation response schema
     And The user verifies the User response matches the generated request body
 
   @regression @smoke
@@ -48,6 +50,7 @@ Feature: Users tests
     Given The user generates a User request body
     When The user calls the Update Single User request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the User mutation response schema
     And The user verifies the User response matches the generated request body
 
   @regression @smoke
@@ -55,4 +58,5 @@ Feature: Users tests
     Given The user generates a Partial User request body
     When The user calls the Partial Update Single User request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the partial User response schema
     And The user verifies the partial User response matches the generated request body

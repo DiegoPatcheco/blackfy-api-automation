@@ -20,6 +20,7 @@ Feature: Posts tests
   Scenario: Delete single Post
     When The user calls the Delete Single Post request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the Delete response schema
     And The user verifies that the resource was deleted
 
   @regression @smoke
@@ -41,6 +42,7 @@ Feature: Posts tests
     Given The user generates a Post request body
     When The user calls the Create Single Post
     Then The user verifies that the status code matches 201
+    And The user verifies the Post mutation response schema
     And The user verifies the Post response matches the generated request body
 
   @regression @smoke
@@ -48,6 +50,7 @@ Feature: Posts tests
     Given The user generates a Post request body
     When The user calls the Update Single Post request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the Post mutation response schema
     And The user verifies the Post response matches the generated request body
 
   @regression @smoke
@@ -55,4 +58,5 @@ Feature: Posts tests
     Given The user generates a Partial Post request body
     When The user calls the Partial Update Single Post request with 2 id
     Then The user verifies that the status code matches 200
+    And The user verifies the partial Post response schema
     And The user verifies the partial Post response matches the generated request body

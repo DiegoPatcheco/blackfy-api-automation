@@ -228,7 +228,7 @@ Failsafe XML, Cucumber JSON/HTML and sanitized logs are uploaded with `if: alway
 
 ## Roadmap
 
-- Add deeper schema coverage for mutation responses
+- Add stricter nested schema constraints where the public API contract is stable
 - Add focused smoke and scheduled regression strategies
 - Add reusable request specifications for additional resource domains
 - Continue improving CI evidence and portfolio documentation

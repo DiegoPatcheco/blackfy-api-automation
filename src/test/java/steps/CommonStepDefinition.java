@@ -40,6 +40,21 @@ public class CommonStepDefinition {
         );
     }
 
+    @And("The user verifies the Delete response schema")
+    public void verifyDeleteResponseSchema() {
+        ResponseManager.doSchemaValidation("src/test/resources/schemas/error/DeleteResponse.json");
+    }
+
+    @And("The user verifies the {word} mutation response schema")
+    public void verifyMutationResponseSchema(String resource) {
+        ResponseManager.doSchemaValidation(schemaPath(resource, "Mutation"));
+    }
+
+    @And("The user verifies the partial {word} response schema")
+    public void verifyPartialMutationResponseSchema(String resource) {
+        ResponseManager.doSchemaValidation(schemaPath(resource, "Partial"));
+    }
+
     @And("The user verifies that the error message contains {string}")
     public void verifyErrorMessageContains(String expectedText) {
         final var message = ResponseManager.getPathAsString("message");
@@ -52,5 +67,14 @@ public class CommonStepDefinition {
     @And("The user verifies the error response schema")
     public void verifyErrorResponseSchema() {
         ResponseManager.doSchemaValidation("src/test/resources/schemas/error/ErrorResponse.json");
+    }
+
+    private String schemaPath(String resource, String operation) {
+        return switch (resource) {
+            case "Post" -> "src/test/resources/schemas/post/%sPost.json".formatted(operation);
+            case "Product" -> "src/test/resources/schemas/product/%sProduct.json".formatted(operation);
+            case "User" -> "src/test/resources/schemas/user/%sUser.json".formatted(operation);
+            default -> throw new IllegalArgumentException("Unsupported schema resource: " + resource);
+        };
     }
 }
