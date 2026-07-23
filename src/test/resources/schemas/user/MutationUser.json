@@ -10,8 +10,33 @@
     "email": { "type": "string" },
     "phone": { "type": "string" },
     "role": { "type": "string" },
-    "address": { "type": "object" },
-    "company": { "type": "object" }
+    "address": {
+      "type": "object",
+      "properties": {
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "country": { "type": "string" },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          },
+          "required": ["lat", "lng"]
+        }
+      },
+      "required": ["address", "city", "state", "country", "coordinates"]
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "department": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "required": ["department", "name", "title"]
+    }
   },
   "required": ["id", "firstName", "lastName", "age", "gender", "email", "phone", "role", "address", "company"]
 }

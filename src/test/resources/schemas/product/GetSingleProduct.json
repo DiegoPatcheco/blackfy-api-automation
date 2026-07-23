@@ -28,14 +28,9 @@
     },
     "tags": {
       "type": "array",
-      "items": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "string"
-        }
-      ]
+      "items": {
+        "type": "string"
+      }
     },
     "brand": {
       "type": "string"
@@ -76,89 +71,33 @@
     },
     "reviews": {
       "type": "array",
-      "items": [
-        {
-          "type": "object",
-          "properties": {
-            "rating": {
-              "type": "integer"
-            },
-            "comment": {
-              "type": "string"
-            },
-            "date": {
-              "type": "string"
-            },
-            "reviewerName": {
-              "type": "string"
-            },
-            "reviewerEmail": {
-              "type": "string"
-            }
+      "items": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "integer"
           },
-          "required": [
-            "rating",
-            "comment",
-            "date",
-            "reviewerName",
-            "reviewerEmail"
-          ]
+          "comment": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "reviewerName": {
+            "type": "string"
+          },
+          "reviewerEmail": {
+            "type": "string"
+          }
         },
-        {
-          "type": "object",
-          "properties": {
-            "rating": {
-              "type": "integer"
-            },
-            "comment": {
-              "type": "string"
-            },
-            "date": {
-              "type": "string"
-            },
-            "reviewerName": {
-              "type": "string"
-            },
-            "reviewerEmail": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "rating",
-            "comment",
-            "date",
-            "reviewerName",
-            "reviewerEmail"
-          ]
-        },
-        {
-          "type": "object",
-          "properties": {
-            "rating": {
-              "type": "integer"
-            },
-            "comment": {
-              "type": "string"
-            },
-            "date": {
-              "type": "string"
-            },
-            "reviewerName": {
-              "type": "string"
-            },
-            "reviewerEmail": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "rating",
-            "comment",
-            "date",
-            "reviewerName",
-            "reviewerEmail"
-          ]
-        }
-      ]
+        "required": [
+          "rating",
+          "comment",
+          "date",
+          "reviewerName",
+          "reviewerEmail"
+        ]
+      }
     },
     "returnPolicy": {
       "type": "string"
@@ -191,11 +130,9 @@
     },
     "images": {
       "type": "array",
-      "items": [
-        {
-          "type": "string"
-        }
-      ]
+      "items": {
+        "type": "string"
+      }
     },
     "thumbnail": {
       "type": "string"

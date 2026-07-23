@@ -6,7 +6,14 @@
     "title": { "type": "string" },
     "body": { "type": "string" },
     "tags": { "type": "array", "items": { "type": "string" } },
-    "reactions": { "type": "object" },
+    "reactions": {
+      "type": "object",
+      "properties": {
+        "likes": { "type": "integer", "minimum": 0 },
+        "dislikes": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["likes", "dislikes"]
+    },
     "userId": { "type": "integer", "minimum": 1 }
   },
   "required": ["id", "title", "body", "tags", "reactions", "userId"]
