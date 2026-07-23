@@ -26,6 +26,27 @@ public class CommonStepDefinition {
         Assertions.assertFalse(items.isEmpty(), () -> "Expected '%s' to contain results".formatted(collectionPath));
     }
 
+    @And("The user verifies that the {string} page has skip {int} and limit {int}")
+    public void verifyPagination(String collectionPath, int expectedSkip, int expectedLimit) {
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(
+                        expectedSkip,
+                        ResponseManager.getCurrentResponsePath("skip", Integer.class),
+                        "Unexpected pagination skip"
+                ),
+                () -> Assertions.assertEquals(
+                        expectedLimit,
+                        ResponseManager.getCurrentResponsePath("limit", Integer.class),
+                        "Unexpected pagination limit"
+                ),
+                () -> Assertions.assertEquals(
+                        expectedLimit,
+                        ResponseManager.getList(collectionPath).size(),
+                        () -> "Expected '%s' to contain %d items".formatted(collectionPath, expectedLimit)
+                )
+        );
+    }
+
     @And("The user verifies that the resource was deleted")
     public void verifyResourceWasDeleted() {
         Assertions.assertAll(

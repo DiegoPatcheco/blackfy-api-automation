@@ -11,6 +11,14 @@ Feature: Products tests
     And The user verifies the Products collection schema response body
 
   @regression @smoke
+  Scenario: Paginate Products
+    Given The user paginates Products with skip 1 and limit 2
+    When The user calls the Paginated Products request
+    Then The user verifies that the status code matches 200
+    And The user verifies that the "products" page has skip 1 and limit 2
+    And The user verifies the Products collection schema response body
+
+  @regression @smoke
   Scenario: Get single Product
     When The user calls the Get Single Product request with 2 id
     Then The user verifies that the status code matches 200

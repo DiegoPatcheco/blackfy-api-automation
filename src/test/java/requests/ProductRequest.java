@@ -20,6 +20,17 @@ public class ProductRequest extends BaseRequest {
         ResponseManager.setResponse(response);
     }
 
+    public void getAllProducts(Map<String, Integer> queryMap) {
+        Logs.info("(GET) Get paginated products Request");
+
+        final var response = getRequest()
+                .basePath("products")
+                .queryParams(queryMap)
+                .request(Method.GET);
+
+        ResponseManager.setResponse(response);
+    }
+
     public void getSingleProduct(int id) {
         Logs.info("(GET) Get single product Request");
 

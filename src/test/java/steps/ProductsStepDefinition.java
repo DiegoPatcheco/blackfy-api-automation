@@ -17,6 +17,7 @@ import java.util.Map;
 public class ProductsStepDefinition {
     private final ProductRequest productRequest = new ProductRequest();
     private Map<String, String> queryParamMap;
+    private Map<String, Integer> paginationParamMap;
     private Product product;
     private PartialProduct partialProduct;
 
@@ -28,6 +29,16 @@ public class ProductsStepDefinition {
     @And("The user verifies the Products collection schema response body")
     public void verifyProductsCollectionSchemaResponseBody() {
         ResponseManager.doSchemaValidation("src/test/resources/schemas/product/GetAllProducts.json");
+    }
+
+    @Given("The user paginates Products with skip {int} and limit {int}")
+    public void paginateProducts(int skip, int limit) {
+        paginationParamMap = Map.of("skip", skip, "limit", limit);
+    }
+
+    @When("The user calls the Paginated Products request")
+    public void callPaginatedProductsRequest() {
+        productRequest.getAllProducts(paginationParamMap);
     }
 
     @When("The user calls the Get Single Product request with {int} id")

@@ -17,6 +17,7 @@ import java.util.Map;
 public class UsersStepDefinition {
     private final UserRequest userRequest = new UserRequest();
     private Map<String, String> queryParamMap;
+    private Map<String, Integer> paginationParamMap;
     private User user;
     private PartialUser partialUser;
 
@@ -28,6 +29,16 @@ public class UsersStepDefinition {
     @And("The user verifies the Users collection schema response body")
     public void verifyUsersCollectionSchemaResponseBody() {
         ResponseManager.doSchemaValidation("src/test/resources/schemas/user/GetAllUsers.json");
+    }
+
+    @Given("The user paginates Users with skip {int} and limit {int}")
+    public void paginateUsers(int skip, int limit) {
+        paginationParamMap = Map.of("skip", skip, "limit", limit);
+    }
+
+    @When("The user calls the Paginated Users request")
+    public void callPaginatedUsersRequest() {
+        userRequest.getAllUsers(paginationParamMap);
     }
 
     @When("The user calls the Get Single User request with {int} id")

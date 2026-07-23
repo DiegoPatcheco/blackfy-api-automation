@@ -17,6 +17,7 @@ import java.util.Map;
 public class PostsStepDefinition {
     private final PostRequest postRequest = new PostRequest();
     private Map<String, String> queryParamMap;
+    private Map<String, Integer> paginationParamMap;
     private Post post;
     private PartialPost partialPost;
 
@@ -28,6 +29,16 @@ public class PostsStepDefinition {
     @And("The user verifies the Posts collection schema response body")
     public void verifyPostsCollectionSchemaResponseBody() {
         ResponseManager.doSchemaValidation("src/test/resources/schemas/post/GetAllPosts.json");
+    }
+
+    @Given("The user paginates Posts with skip {int} and limit {int}")
+    public void paginatePosts(int skip, int limit) {
+        paginationParamMap = Map.of("skip", skip, "limit", limit);
+    }
+
+    @When("The user calls the Paginated Posts request")
+    public void callPaginatedPostsRequest() {
+        postRequest.getAllPosts(paginationParamMap);
     }
 
     @When("The user calls the Get Single Post request with {int} id")

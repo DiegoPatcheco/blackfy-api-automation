@@ -30,7 +30,7 @@ The suite exercises the public [DummyJSON](https://dummyjson.com/) API and curre
 
 ## Test coverage
 
-The current regression suite contains 63 scenarios across 11 feature files:
+The current regression suite contains 66 scenarios across 11 feature files:
 
 - Valid and invalid authentication
 - Authenticated and unauthenticated Posts operations
@@ -39,6 +39,7 @@ The current regression suite contains 63 scenarios across 11 feature files:
 - GET collections and individual resources
 - POST, PUT, PATCH and DELETE response contracts
 - Search, filter and numeric sort behavior
+- Pagination metadata and page-size behavior
 - `400`, `401` and `404` error behavior
 - JSON Schema validation for authentication, errors, individual resources and collection envelopes
 
@@ -228,7 +229,7 @@ Failsafe XML, Cucumber JSON/HTML and sanitized logs are uploaded with `if: alway
 
 ## Roadmap
 
-- Add focused contract checks for pagination edge cases
+- Add boundary coverage for empty and out-of-range pagination
 - Add focused smoke and scheduled regression strategies
 - Add reusable request specifications for additional resource domains
 - Continue improving CI evidence and portfolio documentation

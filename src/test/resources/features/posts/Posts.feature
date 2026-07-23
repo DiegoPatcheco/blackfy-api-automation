@@ -11,6 +11,14 @@ Feature: Posts tests
     And The user verifies the Posts collection schema response body
 
   @regression @smoke
+  Scenario: Paginate Posts
+    Given The user paginates Posts with skip 1 and limit 2
+    When The user calls the Paginated Posts request
+    Then The user verifies that the status code matches 200
+    And The user verifies that the "posts" page has skip 1 and limit 2
+    And The user verifies the Posts collection schema response body
+
+  @regression @smoke
   Scenario: Get single Post
     When The user calls the Get Single Post request with 2 id
     Then The user verifies that the status code matches 200
