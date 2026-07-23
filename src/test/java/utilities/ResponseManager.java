@@ -5,33 +5,64 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Assertions;
 
 import java.io.File;
+import java.util.List;
+import java.util.Objects;
 
 public class ResponseManager {
-    private static Response response;
+    private static final ThreadLocal<Response> response = new ThreadLocal<>();
 
     public static void verifyStatusCode(int expectedStatusCode) {
-        Assertions.assertEquals(response.getStatusCode(), expectedStatusCode);
-    }
-
-    public static void verifyResponseTime(int expectedResponseTime) {
-        Assertions.assertTrue(response.getTime() < expectedResponseTime);
+        Assertions.assertEquals(
+                expectedStatusCode,
+                getCurrentResponse().getStatusCode(),
+                "Unexpected HTTP status code"
+        );
     }
 
     public static void doSchemaValidation(String schemaFilePath) {
-        response
+        getCurrentResponse()
                 .then()
                 .body(JsonSchemaValidator.matchesJsonSchema(new File(schemaFilePath)));
     }
 
     public static <T> T getResponseBody(Class<T> clazz) {
-        return response.body().as(clazz);
+        return getCurrentResponse().body().as(clazz);
     }
 
     public static String getPathAsString(String path) {
-        return response.path(path).toString();
+        final var value = getRequiredPath(path);
+        return value.toString();
+    }
+
+    public static <T> T getCurrentResponsePath(String path, Class<T> clazz) {
+        return clazz.cast(getRequiredPath(path));
+    }
+
+    public static <T> List<T> getList(String path) {
+        return getCurrentResponse().jsonPath().getList(path);
+    }
+
+    private static Object getRequiredPath(String path) {
+        final var value = getCurrentResponse().path(path);
+        if (value == null) {
+            throw new IllegalStateException("Response path '%s' was not found".formatted(path));
+        }
+        return value;
     }
 
     public static void setResponse(Response response) {
-        ResponseManager.response = response;
+        ResponseManager.response.set(Objects.requireNonNull(response, "Response cannot be null"));
+    }
+
+    public static void clear() {
+        response.remove();
+    }
+
+    private static Response getCurrentResponse() {
+        final var currentResponse = response.get();
+        if (currentResponse == null) {
+            throw new IllegalStateException("Response is not initialized for the current scenario");
+        }
+        return currentResponse;
     }
 }

@@ -18,14 +18,17 @@ public class RequestManager {
     public RequestSpecification buildRequestSpec() {
         return new RequestSpecBuilder()
                 .addFilter(new RequestFilter())
-                .setBaseUri("https://dummyjson.com/auth")
+                .setBaseUri(EnvironmentConfig.apiBaseUrl())
                 .setContentType(ContentType.JSON)
                 .build();
     }
 
     public void initAuth() {
         final var authRequest = new AuthRequest();
-        authRequest.login("src/test/resources/payloads/login.json");
+        authRequest.login(
+                EnvironmentConfig.required("DUMMYJSON_USERNAME"),
+                EnvironmentConfig.required("DUMMYJSON_PASSWORD")
+        );
         final var token = ResponseManager.getPathAsString("accessToken");
 
         new RequestProvider().get().auth().preemptive().oauth2(token);

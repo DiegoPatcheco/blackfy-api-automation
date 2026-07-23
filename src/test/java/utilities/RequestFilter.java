@@ -9,8 +9,23 @@ import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 public class RequestFilter extends RequestLoggingFilter {
+    private static final String REDACTED = "[REDACTED]";
+    private static final Set<String> SENSITIVE_HEADERS = Set.of(
+            "authorization",
+            "cookie",
+            "set-cookie",
+            "proxy-authorization",
+            "x-api-key"
+    );
+    private static final Pattern SENSITIVE_JSON_FIELD = Pattern.compile(
+            "(?i)(\"(?:password|accessToken|refreshToken|token|secret|apiKey)\"\\s*:\\s*\")([^\"]*)(\")"
+    );
+
     public Response filter(
             FilterableRequestSpecification requestSpec,
             FilterableResponseSpecification responseSpec,
@@ -31,7 +46,9 @@ public class RequestFilter extends RequestLoggingFilter {
         System.out.println(requestMethodURL);
 
         final var requestHeaderMessage = getHeadersInfo(requestSpec.getHeaders().asList());
-        final var requestBodyMessage = new Prettifier().getPrettifiedBodyIfPossible(requestSpec);
+        final var requestBodyMessage = redactSensitiveJson(
+                new Prettifier().getPrettifiedBodyIfPossible(requestSpec)
+        );
 
         if (requestBodyMessage == null) {
             Logs.trace("requestInfo body is null");
@@ -70,7 +87,7 @@ public class RequestFilter extends RequestLoggingFilter {
         System.out.println(responseStatusCodeResponseTime);
 
         final var responseHeaderMessage = getHeadersInfo(response.getHeaders().asList());
-        final var responseBodyMessage = response.getBody().asPrettyString();
+        final var responseBodyMessage = redactSensitiveJson(response.getBody().asPrettyString());
 
         if (responseBodyMessage == null) {
             Logs.trace("requestInfo body is null");
@@ -104,9 +121,20 @@ public class RequestFilter extends RequestLoggingFilter {
     private String getHeadersInfo(List<Header> listHeader) {
         final var stringBuilder = new StringBuilder();
         for (var header : listHeader) {
-            stringBuilder.append(String.format("\t%s: %s%n", header.getName(), header.getValue()));
+            final var headerValue = SENSITIVE_HEADERS.contains(header.getName().toLowerCase(Locale.ROOT))
+                    ? REDACTED
+                    : header.getValue();
+            stringBuilder.append(String.format("\t%s: %s%n", header.getName(), headerValue));
         }
         return stringBuilder.toString();
+    }
+
+    private String redactSensitiveJson(String body) {
+        if (body == null || body.isBlank()) {
+            return body;
+        }
+
+        return SENSITIVE_JSON_FIELD.matcher(body).replaceAll("$1" + REDACTED + "$3");
     }
 
     private void logMessage(String requestInfo, String responseInfo) {

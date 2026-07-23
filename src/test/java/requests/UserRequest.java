@@ -20,6 +20,17 @@ public class UserRequest extends BaseRequest {
         ResponseManager.setResponse(response);
     }
 
+    public void getAllUsers(Map<String, Integer> queryMap) {
+        Logs.info("(GET) Get paginated users Request");
+
+        final var response = getRequest()
+                .basePath("users")
+                .queryParams(queryMap)
+                .request(Method.GET);
+
+        ResponseManager.setResponse(response);
+    }
+
     public void getSingleUser(int id) {
         Logs.info("(GET) Get single user Request");
 

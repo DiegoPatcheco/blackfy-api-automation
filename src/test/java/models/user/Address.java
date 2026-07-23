@@ -1,8 +1,10 @@
 package models.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.github.javafaker.Faker;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record Address(
         @JsonProperty("address") String address,
         @JsonProperty("city") String city,

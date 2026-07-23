@@ -20,6 +20,17 @@ public class PostRequest extends BaseRequest {
         ResponseManager.setResponse(response);
     }
 
+    public void getAllPosts(Map<String, Integer> queryMap) {
+        Logs.info("(GET) Get paginated posts Request");
+
+        final var response = getRequest()
+                .basePath("posts")
+                .queryParams(queryMap)
+                .request(Method.GET);
+
+        ResponseManager.setResponse(response);
+    }
+
     public void getSinglePost(int id) {
         Logs.info("(GET) Get single post Request");
 

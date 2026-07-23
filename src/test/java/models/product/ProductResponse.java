@@ -1,7 +1,9 @@
 package models.product;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record ProductResponse(
         @JsonProperty("id") int id,
         @JsonProperty("title") String title,

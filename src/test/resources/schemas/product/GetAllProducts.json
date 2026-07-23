@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "price": { "type": "number" },
+          "rating": { "type": "number" },
+          "stock": { "type": "integer" },
+          "thumbnail": { "type": "string" }
+        },
+        "required": ["id", "title", "description", "category", "price", "rating", "stock", "thumbnail"]
+      }
+    },
+    "total": { "type": "integer", "minimum": 0 },
+    "skip": { "type": "integer", "minimum": 0 },
+    "limit": { "type": "integer", "minimum": 0 }
+  },
+  "required": ["products", "total", "skip", "limit"]
+}

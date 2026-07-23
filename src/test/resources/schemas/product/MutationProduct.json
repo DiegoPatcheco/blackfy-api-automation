@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "category": { "type": "string" },
+    "price": { "type": "number" },
+    "rating": { "type": "number" },
+    "stock": { "type": "integer" }
+  },
+  "required": ["id", "title", "description", "category", "price", "rating", "stock"]
+}
